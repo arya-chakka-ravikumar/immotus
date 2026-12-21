@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "immotus"
+version = "0.1.0"
+description = "Movement-independent arousal decoding from population spiking"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pyarrow", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+ibl = ["iblatlas"]
+nwb = ["pynwb", "h5py", "remfile"]
+allen = ["h5py", "remfile", "iblatlas"]
+plot = ["matplotlib"]
+test = ["pytest", "pynwb", "h5py", "matplotlib"]
+all = ["iblatlas", "pynwb", "h5py", "remfile", "matplotlib", "pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: needs the Awake but Still binned sessions (set IMMOTUS_DATA)"]
